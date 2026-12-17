@@ -1,0 +1,435 @@
+1. Explain the difference between a bitmap image and a vector graphic. Give one
+appropriate use for each.
+
+A bit map raster a fixed grid of pixels, when they are scaled quality can be lost, while a vector graphic or .svg file is a comprised of vector math written in XML to create an image.
+
+2. A company needs a logo that will appear on both a small mobile screen and a large
+outdoor display. Would a bitmap or vector format be more appropriate? Explain your
+choice.
+
+A vector would be more appropriate because you can create less detailed graphics (comprised of simple geometric shapes and more) and there is no quality loss when resized. 
+
+3. Compare .jpeg and .png compression. What type of image is each format generally
+best suited for?
+
+.jpeg is best for smaller file sizes, png is better for alpha layers and increased detail.
+
+4. Why can repeatedly opening, editing, and saving a JPEG image gradually reduce its
+quality?
+
+Repeatedly opening, editing, and saving a .jpeg will gradually reduce the quality because you're decompressing the image and then running a lossy compression algorithm on a file that was already calculated/approximated previously, recompression.
+
+5. Explain the difference between lossy and lossless compression. Give one
+multimedia example of each.
+
+Lossy compression compresses more but looses some quality/detail, lossless compression reduces size but has
+negligible effects on quality. Let's say you're running HVENC 2.654 can be lossy, 
+
+Unlike Lagarithmic encoding, which is lossless because it compresses every frame without throwing away data, NVENC H.264, depending on the version can be lossy because of interpolation which uses I, P, and B frames to approximate changes between each keyframe rather than storing every frame identically. 
+
+6. A web page contains an image with transparent areas. Which image format might be
+appropriate, and why?
+
+If a web page contains an image with transparent areas the appropriate .png or .webp
+or.svg might be most appropriate. So .png and .webp all have an alpha channel which allows transparency (pixels are visible to invisible) and .svg files use math to crate shapes. Any play that a shape isn't present will be transparent.
+
+7. A designer must choose a format for a detailed photograph, a simple diagram, and
+an animated graphic. Select an appropriate format for each and explain your
+choices.
+
+I believe that a designer would choose .tiff, .png, or any file perhaps that uses the HEIF/HEIC as a lossless codec. These are lossless formats that enable higher types of visual and algorithmic quality, e.g., 16-bit TIFF, bit depth, and wide gamut.
+
+For a simple diagram, depending on spec I think that we can use .svg, naturally, to keep
+sizes small and artwork scalable. You can also use other image formats. 
+
+For an animated graphic I think we should use .webm since it's smaller than .gif and supports alpha channels as the preferred web format, and then potentially .gif because it supports alpha channel and loops as a feature.
+
+8. Explain how reducing the color depth of an image affects its file size and
+appearance.
+
+Reducing the color depth of an image reduces it's file size because there are fewer available
+colors to choose. Since you're reducing the amount of bits available thus changing the palette. The given palette then effects the image.
+
+9. How are resolution and color depth related to the uncompressed size of an image?
+
+The bits per pixel (color depth), height, and width. These three things return a product that represent
+the uncompressed size of an image.
+
+10. An uncompressed image is 640 × 480 pixels and uses 16-bit color. Calculate its
+size in bytes. Show the formula and your work.
+
+((640 x 480 x 16 bit) / 8)
+
+# Part 1
+
+      640 Eight times table:
+    x 480 8, 16, 24, 32, 40, 48, 56,
+    ----- Notes:
+      000 48 x 2 = 96
+    51200
+ + 245600
+ --------
+   307200
+ x     16
+ --------
+  1843200
++ 3072000
+---------
+
+# Part 2
+
+  614400
+  -------
+8/4915200
+- 48
+---------
+   11
+-   8
+---------
+    35
+-   32
+---------
+     32
+-    32
+---------
+     0000
+
+The Final answer is 614,440
+
+11. An uncompressed image is 800 × 600 pixels and uses 24-bit color. Write the
+formula needed to calculate its size in bytes. You do not need to complete the
+arithmetic.
+
+((800 x 800 x 24 bit) / 8)
+
+12. An image originally uses 24-bit color. It is converted to an 8-bit indexed-color image.
+Explain why the file can become smaller and describe one possible visual effect.
+
+Converting a file from 24 to 8 bit means that you lost 16 bits worth of color depth. The
+image should lose color detail and look flatter because each image now has a smaller range
+of possible colors available. Color depth is the number of bits per pixel which determines
+file size. More bits more range, bigger file.
+
+13. Briefly explain the purpose of converting image information into frequency
+components during JPEG compression.
+
+Converting an image information to frequency components let's JPEG separate the important
+low-frequency details from the fine high frequency details. It uses discrete cosign transform (DCT) to
+measure how much of a frequency is in a dataset. It then rounds down or drops the high-frequency
+components that are less noticed. Because of their low precedence removing these frequencies result
+in a changed visual representation. This reduces the image size and quality "tastefully" to
+allow for more efficient computational operations.
+
+14. What happens during the quantization stage of JPEG compression, and why can this
+stage reduce image quality?
+
+During quantization, each of the 64 DCT coefficients in a block is divided by the matching entry
+in a quantization table (one for luminance, one for chrominance) and rounded to the nearest whole
+number. The table uses larger divisors for high frequencies, so many of those coefficients become zero,
+which reduces file size while discarding detail the eye barely notices. This stage reduces quality because
+the rounding is irreversible: the original coefficient values can't be recovered exactly,
+so some image information is permanently lost.
+
+15. Two copies of the same photograph use different JPEG quality settings. Explain why
+one file may be smaller than the other.
+
+If two copies of the same photographs use different JPEG quality settings the file size and visual representation
+will differ. This is because after discrete cosine transformation is quantization. During quantization we
+downscale according to luminance and chrominance quantization tables. This step is also lossy and because we are
+essentially zeroing out some amplitude. 
+
+16. Explain how resolution, frame rate, and bit rate can each affect video quality and file
+size.
+
+Resolution influences video quality because resolutions are comprised of pixels which holds data that effects the file size and video quality, simply put more pixels mean increased detail and file size. Frame rate changes file size because more physical frames means more physical space on storage. A higher frame rate can also affect motion clarity during playback, and the inverse is implied. Bit rate changes file size, constant bit rate constant bits rate or CBR means that at any given during playback there are a constant rate of bits being processed from the file. This means that scenes that don't require a complex amount of bits waste resources, some sights might appear worse due to compressions. Variable bit rate or VBR is the opposite while bandwidth planning is harder, scenes that need more bits receive them properly. This means quality is increased and file size is smaller because we don't need not to use an unnecessary amount of bits on non complex scenes.
+
+17. A video’s frame rate is increased while its resolution and color depth remain
+unchanged. What happens to its uncompressed file size? Explain why.
+
+This means there are more frames per second, and since each frame is the same size, the
+total data grows in proportion to the frame rate.
+
+18. Why is video compression especially important for online delivery?
+
+Video compression is important for online delivery because a file's size needs to accommodate
+transferability given the expected limitations and conveniences of server/client hardware and networking., e.g, packet transfer speeds, read speeds, write speeds, storage limitations.  
+
+19. Explain the basic idea behind inter-frame video compression.
+
+Inter-frame video compression takes the similarities within two frames and stores
+them as one instead of two to save data.
+
+20. Why will a video containing a mostly stationary background usually compress better
+than a video containing rapid movement throughout every frame?
+
+A video with a stationary background will compress better than a video containing rapid movement
+because there are more i-frames.
+
+21.Describe the purpose of an I-frame in an MPEG-compressed video.
+
+The purpose of an I-frame in an MPEG-compressed video is to serve as the base frame for which
+other frames can pull similarities that were discarded in the later frame. An I-frame is a
+frame that is compressed by itself and doesn't depend on any other frames. That's why you can
+reliably base other frames on it.
+
+22. A damaged video file contains an error in a reference frame. Explain why the error
+could affect more than one frame during playback.
+
+If a damaged video file contains an error in a reference frame that could mean that the reference
+frame was corrupted, experience data loss/malformation. This can affect multiple frames during playback
+because other P-frames and B-frames might depend on that reference frame. 
+
+23.Compare P-frames and B-frames in terms of how they use information from other
+video frames.
+
+P-frames (predicted) are created by predicting what frame should contain based on the
+reference frame/I-frame. B-frames (bi-directional) are made by taking the frame before and after it.
+
+24. Why must compressed video frames sometimes be decoded in a different order
+from the order in which they are displayed?
+
+So compressed video frames sometimes must be decoded in a different order because b-frame for example
+can depend on a p-frame that appears after it. This means that it must have already been decoded before
+playback of the parent b frame. 
+
+25. Explain the difference between a video codec and a video file or container format.
+
+A video codec is a library that runs an algorithm to encode and decode a type of file.
+Also, video file/container format includes optionally video, audio, and other metadata
+that is useful to the codec.
+
+26. A video is 320 × 240 pixels, uses 24-bit color, plays at 15 frames per second, and
+lasts 20 seconds. Write the formula for its uncompressed size in bytes. You do not
+need to finish the arithmetic.
+
+Think 15 frames per second each frame is that uncompressed value,
+right there. This video also lasts 20 seconds.
+
+((320 x 240 * 24 color depth) / 8) * (15 fps * 20 seconds) = the uncompressed size
+in bytes is the product of the number of frames (frame rate * video duration),
+and uncompressed file size.
+
+27. A streaming service must maintain a steady and predictable data rate. Explain why
+Constant Bit Rate might be useful in this situation.
+
+Constant Bit Rate is important for this situation because networking working with
+CBR is easier due to the consistent flow of data. Streams need constant flows of data
+and inconsistent input can cause issues like buffering.
+
+28. A stored movie contains both simple scenes and scenes with rapid action. Explain
+why Variable Bit Rate may provide a better balance of quality and file size.
+
+Variable bit rate is better for the quality and file size of this movie file. This is because
+we won't starve scenes that need more data at that given time to display, better detail or complex data
+that can be found in rapid action media. The file size will also be lower because the bit rate
+as an average will be based on the  amount simple and complex scenes found in the file. Simple scenes
+require less data transfer and may drastically reduce file size based on occurrence over time.
+
+29. Explain how a continuous sound wave is converted into digital samples.
+
+Sound waves are converted into digital samples when greatest mass is found via
+a linear algebraic process where a sample size is taken and the greatest mass is
+found to derive the frequency and then fed to cosign to create a coefficient. (REVIEW THIS ANSWER AGAIN)
+
+Personal note: There is currently work being done to implement robots, visual ML.
+I think there will be another file type for this, who knows.
+
+30. What is quantization in digital audio, and how is it related to bit depth?
+
+Quantization rounds each sample's amplitude to the nearest level. Bit depth decides how many 
+levels there are, so more bits means finer steps and better quality.
+
+31.Compare the effects of increasing an audio recording’s sampling rate and
+increasing its bit depth.
+
+Increasing an audio recording's sampling rate increases the rate at which the file is compressed, this means more
+measurements per second, so this increases the file size. Increasing the audio file's bit depth also increases the
+file size because you increase the possible range for a bit value. 
+
+32. Why must the sampling rate be high enough to represent the frequencies contained
+in the original sound?
+
+The sampling rate must be high enough to represent the frequencies found in the original
+sound because if not you will not be able to hear certain frequencies within your file.
+
+33.Compare sampled sound and synthesized sound. Give one situation in which each
+would be useful.
+
+Sampled sound is generated from the real world by means of recording, this is
+useful perhaps if you want to preserve qualities that cannot be generated by a computer.
+Synthesized sound is sound generated by a computer from parameters, this is useful when you
+want to generate sounds that cannot be made without computational devices.
+
+34. What information does a MIDI file normally store, and why can a MIDI file be much
+smaller than a recording of the same music?
+
+MIDI files binary, binary that simply is instructions to create audio at runtime. 
+
+35. A MIDI composition sounds different when played on two computers. Explain why
+:this can happen.
+
+MIDI files can sound different on different machines due to different hardware,
+software, and dependency mismatches. For example, each computer can contain a
+different "soundbank", which is essentially a hash-map of sounds. 
+ 
+36. Explain how psychoacoustics can be used to reduce the size of an audio file.
+
+Psychoacoustics essentially uses quantization to remove data that is nearly or
+completely inaudible by most human ears. Discarding this data permanently
+lowers file size since this data cannot be retrieved again.   
+
+37. What is the main trade-off when audio is compressed using a lossy format such as
+MP3?
+
+The main trade-off when audio is compressed using a lossy format such as .MP3 is that
+quality lowers and data is sometimes unrecoverable. But, you accomplish smaller file
+sizes and provides greater accessibility again storage limitation.
+
+38. A 45-second stereo recording uses a sampling rate of 22,050 Hz and 16 bits per
+sample. Calculate its uncompressed file size in bytes. Show your formula and work.
+
+Mono is 1 because one
+Stereo is 2 because left/right
+
+((45 * 22,050 x 16 * 2) / 8)
+
+Part 1:
+        2 - finished 9 18 27 36 45 54
+      1 2 - finished 8 16 24 32 40 48 56 64 72
+      22050
+     x   45
+     ------
+     110250
+    +882000
+    -------
+     5113
+     992250
+     x   16
+     ------
+    5953500
+   +9922500
+   --------
+   15876000
+   x      2
+   --------
+  317520000
+
+Part 2:
+
+  39690000
+  ---------
+8/317520000
+ -24
+ ----------
+  077
+ - 72
+ -----------
+  0055
+  - 48
+ -----------
+    072
+  -  72
+ -----------
+     00.... (append 4 zeros)
+    
+317,520 kB, 317.52 MB, 0.31752 GB compressed
+  
+Fun Fact: you scale with the number of speakers, this is because each one has it's own
+separate recording. This is why audio can exist in one speaker and not
+the other but from the same source. 
+
+39. an audio file was recorded at 12,000 samples per second. it is played at 24,000
+samples per second without resampling. how will its playback time and sound
+change?
+
+The playback will be (24,000 / 12,000) faster and sound will sound sped up. 
+
+40. A website offers spoken interviews and music recordings. Explain how the content
+might influence the selected audio codec, bit rate, or delivery method.
+
+For the spoken interview video, we can choose .mp3 codec for audio since it's widely
+supported on devices. We should serve CBR because we're likely streaming this content
+through the browser and a high bit rate because music can have higher frequency ranges.
+
+41. Explain the relationship between cel animation and frame-by-frame animation.
+
+Cel animation is frame by frame but with layers drawn over the
+background so that only certain parts of the animation need to be redrawn.
+
+42.Compare 2D and 3D animation. Give one type of project for which each might be
+appropriate.
+
+2D only has two dimensions so frames can be drawn. This is good for a Japanese anime project.
+3D has three dimensions so frames involve models, cameras, and depth.
+This is good for a video game or movie project.
+
+43. Explain how keyframes and tweening work together to create motion.
+
+Tweening is the action of taking at least two keyframes and using interpolation
+to create an in-between frame. This can create motion when two frames contain
+a subject that changes spacial position. 
+
+44. Why might an animator manually adjust automatically generated tweened frames?
+
+An animator might manually adjust automatically generated tweened frames
+because tweening can produce mechanical results. The animation will make adjustments
+that give a preferred product.  
+
+45. Explain how programmed animation differs from traditional frame-by-frame
+animation.
+
+Programmed animation differs from traditional frame-by-frame because each frame is
+programmatically automated where as frame-by-frame an animator manually sets each frame.
+
+46. What is motion capture, and what type of information does it provide to an
+animator?
+
+Motion capture is real movement turned into joint position data for a digital character.
+
+47. What is rendering, and why can a complex 3D animation require a large amount of
+processing time?
+
+Rendering is when a frame is drawn algorithmically. A complex 3D animation can require large
+amounts of processing time because frames and their amount per second, lighting, resolution,
+and other qualities take a require compute that is limited.
+
+48. Explain the principle of squash and stretch. How can it make an animated object’s
+movement appear more believable?
+
+Squash and stretch is the expected reaction to when an animators object experiences
+physical change. Squashing and stretching the object can make the animation more believable
+because it mimics real physics observed in everyday life, e.g., a bouncing ball that flattens.
+
+49. A multimedia developer wants to use a photograph found online in a commercial
+presentation. Describe two steps the developer should take before using it, and
+explain why those steps are important.
+
+The multimedia developer should check the photographs licensing,
+"is it free for commercial use, and are going to buy this photograph?"
+They should then receive permission by buying the licensing if need be.
+
+50. A multimedia site contains photographs, a scalable logo, video demonstrations,
+audio narration, and interactive controls. Explain how the developer could make the
+site responsive and accessible while balancing quality, file size, storage, and
+bandwidth.
+
+A multimedia developer could make the site responsive and accessible by changing the
+styling of the website for depending on the device and using local storage
+to store user data and preferences. They can also balance quality by using the appropriate
+containers, codecs, compressions, bit-rate, and transfer types. 
+
+51. What is Fair Use, and why does using copyrighted material for an educational
+project not automatically make the use fair?
+
+Fair use is the legal doctrine that allows use copyrighted content under certain
+circumstances like meaningful attribution, amount of work used, type of work used,
+and the effect on the market. If you use paid educational material illegally this potentially 
+hurts the authors ability to sell this content. This why it falls outside of fair use. 
+
+52. How is using material under a Creative Commons license different from using
+material in the public domain?
+
+Using a material from under a Creative Commons licensing is different from using material in
+the public domain because this material is explicitly licensed for use under
+usually under non-commercial use. Material in public domain has no licensing so it can be freely used
+without permission or conditions.
